@@ -1,0 +1,60 @@
+name: Bug Report
+description: Report a problem with a rule, workflow, or sync.sh.
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem clearly. Include any error messages or unexpected output.
+      placeholder: "e.g. After running ./sync.sh, the rule file was not copied to .windsurf/rules/ and no error was shown."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps to reliably reproduce the problem from a clean state.
+      placeholder: |
+        1. Clone windsurf-helper into a fresh workspace
+        2. Run `./sync.sh`
+        3. Check `ls ../.windsurf/rules/`
+        4. Notice that `my-rule.md` is absent
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected behavior
+      description: What should have happened instead?
+      placeholder: "e.g. `my-rule.md` should appear in `.windsurf/rules/` as a symlink."
+    validations:
+      required: true
+
+  - type: textarea
+    id: sync-version
+    attributes:
+      label: sync.sh version (git log output)
+      description: Run `git -C /path/to/windsurf-helper log --oneline -5` and paste the output here.
+      render: shell
+      placeholder: |
+        a1b2c3d feat: add ruby coding standards rule
+        9f8e7d6 fix: correct glob pattern for TypeScript rules
+        ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      description: Which IDE or environment exhibits the problem?
+      options:
+        - Windsurf
+        - sync.sh / CI / hooks
+    validations:
+      required: true

@@ -1,0 +1,25 @@
+name: Validate PR
+
+on:
+  pull_request:
+    branches:
+      - master
+    paths:
+      - "rules/**"
+      - "windsurf/context/**"
+
+jobs:
+  validate:
+    name: validate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run validate.sh on changed files
+        run: |
+          CHANGED_FILES=$(git diff origin/${{ github.base_ref }}...HEAD --name-only)
+          echo "$CHANGED_FILES" | ./scripts/validate.sh --stdin

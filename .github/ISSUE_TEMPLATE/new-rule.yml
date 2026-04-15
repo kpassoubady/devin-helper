@@ -1,0 +1,57 @@
+name: New Coding Standards Rule
+description: Request a new rule or guideline to be added to the rules/ directory.
+title: "[Rule] "
+labels:
+  - enhancement
+  - rules
+body:
+  - type: textarea
+    id: affected-file-types
+    attributes:
+      label: Affected file types
+      description: Which file extensions or artifact types does this rule apply to?
+      placeholder: "e.g. *.js, *.ts, *.java, *.rb, *.go"
+    validations:
+      required: true
+
+  - type: textarea
+    id: rule-description
+    attributes:
+      label: Rule description
+      description: Describe the rule in plain language. What should developers do (or avoid)?
+      placeholder: "e.g. Never use console.log() in production code — use a structured logger with appropriate levels instead."
+    validations:
+      required: true
+
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Rationale
+      description: Why is this rule important? Link to incidents, performance issues, or documentation where relevant.
+      placeholder: "e.g. console.log() cannot be filtered by level, floods logs in production, and makes debugging harder."
+    validations:
+      required: true
+
+  - type: textarea
+    id: violation-example
+    attributes:
+      label: Example violation
+      description: Show a code snippet that violates the rule.
+      render: javascript
+      placeholder: |
+        // Bad: no log level, string concatenation
+        console.log('Order created: ' + orderId);
+    validations:
+      required: true
+
+  - type: textarea
+    id: correct-example
+    attributes:
+      label: Example correct code
+      description: Show the preferred way to write this code.
+      render: javascript
+      placeholder: |
+        // Good: structured logger with appropriate level
+        logger.info('Order created', { orderId, table: 'orders' });
+    validations:
+      required: true
