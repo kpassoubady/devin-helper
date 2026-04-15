@@ -21,7 +21,7 @@
 ## Good Example
 
 ```
-DEF0799890: modify schedule reusability logic
+DEFFCT123: modify schedule reusability logic
 
 - Changed reusability filtering: inactive schedules with configuration are now excluded
 - Active schedules are now prioritized when assigning IPs and subnets
@@ -38,7 +38,7 @@ DEF0799890: modify schedule reusability logic
 ## Bad Example
 
 ```
-DEF0799890: modify schedule reusability logic
+DEFFCT124: modify schedule reusability logic
 
 - Added encoded query to filter non-reusable schedules
 - Added orderByDesc('active') to prioritize active schedules
