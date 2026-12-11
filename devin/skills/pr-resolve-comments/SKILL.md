@@ -1,4 +1,5 @@
 ---
+name: pr-resolve-comments
 description: Analyze PR review comments and suggest code changes to address them (read-only, no changes made)
 ---
 

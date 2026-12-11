@@ -1,4 +1,5 @@
 ---
+name: code-reviewer
 description: Quick review of local git diff changes against coding standards. Lightweight, read-only — use before committing.
 ---
 

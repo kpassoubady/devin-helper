@@ -1,15 +1,9 @@
 ---
+name: review-pr
 description: Conduct a detailed code review for a pull request
 ---
 
 # Pull Request Review Workflow
-
-## 0. Log Workflow Start
-
-// turbo
-```bash
-bash .devin/hooks/log-workflow.sh workflow_start review-pr
-```
 
 ## 1. Setup and PR Retrieval
 
@@ -186,8 +180,3 @@ Evaluate how this workflow performed during this session and propose improvement
    - PR body: Include the evaluation ratings, friction points, and specific changes made
 
 5. If no improvements are needed, state: "Workflow executed cleanly — no changes proposed."
-
-// turbo
-```bash
-bash .devin/hooks/log-workflow.sh workflow_complete review-pr
-```

@@ -1,4 +1,5 @@
 ---
+name: increase-coverage
 description: Analyze test coverage and generate quality tests to increase it
 ---
 
@@ -10,13 +11,6 @@ This workflow analyzes a project's current test coverage, identifies the highest
 - The `unit-test` rules in `.devin/rules/` are loaded (they enforce test quality and code issue identification)
 - If the project does not have a test framework, this workflow will set one up (see Step 2)
 - For multi-language projects, each language's test framework must be detected and run independently (see Step 2)
-
-## Step 0: Log Workflow Start
-
-// turbo
-```bash
-bash .devin/hooks/log-workflow.sh workflow_start increase-coverage
-```
 
 ## Step 1: Identify the Project
 
@@ -269,7 +263,7 @@ Highlight the most impactful tests added — the ones that would catch a real pr
 | [test name] | [e.g., "Catches if incident state is set to wrong value during escalation"] |
 
 ### Istanbul Instrumentation Gaps
-If branches show as uncovered but tests clearly execute them, document them per the **Istanbul Instrumentation Gaps** section in `context/js-unit-test-context.md`. These are tooling limitations, not test gaps.
+If branches show as uncovered but tests clearly execute them, document them per the **Istanbul Instrumentation Gaps** section in `.devin/context/js-unit-test-context.md` (if present). These are tooling limitations, not test gaps.
 
 ### Remaining Gaps
 If the target was not fully reached:
@@ -313,11 +307,6 @@ Evaluate how this workflow performed during this session and propose improvement
    - PR body: Include the evaluation ratings, friction points, and specific changes made
 
 5. If no improvements are needed, state: "Workflow executed cleanly — no changes proposed."
-
-// turbo
-```bash
-bash .devin/hooks/log-workflow.sh workflow_complete increase-coverage
-```
 
 ## Notes
 

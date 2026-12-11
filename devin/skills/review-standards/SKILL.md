@@ -1,4 +1,5 @@
 ---
+name: review-standards
 description: Review checklists for plans, code, and tests. Use when performing reviews to ensure consistent quality checks.
 ---
 

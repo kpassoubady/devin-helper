@@ -1,4 +1,5 @@
 ---
+name: commit-standards
 description: Commit message formatting standards. Use when creating commits or PRs to ensure consistent, high-level messages.
 ---
 

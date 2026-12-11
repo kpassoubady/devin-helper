@@ -1,4 +1,5 @@
 ---
+name: natural-prose-formatting
 description: Strip LLM-style formatting tells from prose. Use when writing or reviewing articles, essays, posts, or papers. Bans em/en dashes, antithesis patterns, bold abuse, list abuse, and hedging filler. Language-agnostic; applies to English, Tamil, and other prose.
 ---
 

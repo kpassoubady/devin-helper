@@ -1,4 +1,5 @@
 ---
+name: perf-audit
 description: Full-repo performance audit. Discovers all performance-sensitive files (JS, Java, Ruby, Go), analyzes them in parallel batches, and produces a prioritized hotspot report.
 ---
 

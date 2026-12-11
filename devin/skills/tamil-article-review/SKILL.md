@@ -1,4 +1,5 @@
 ---
+name: tamil-article-review
 description: தமிழ் கட்டுரை ஆய்வாளர் மற்றும் செம்மைப்படுத்துநர். Tamil article review and refinement — fact-checks, fixes grammar/sandhi/case-marker errors, removes English and Sanskrit borrowings, applies natural Tamil prose, and produces a refined article. Use when the user supplies a Tamil article for review, polishing, or rewriting.
 ---
 
