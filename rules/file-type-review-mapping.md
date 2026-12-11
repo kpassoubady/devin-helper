@@ -4,7 +4,7 @@ trigger: always_on
 
 ## File Type to Review Rule Mapping
 
-> **Trigger strategy:** This is the only `always_on` rules file. All other rules use `glob` triggers and load automatically when matching files are open. During workflow-driven reviews (e.g., `/review-pr`), the AI will read the relevant rules files on demand based on the mappings below.
+> **Trigger strategy:** This is the only `always_on` rules file. All other rules use `glob` triggers and load automatically when matching files are open. During skill-driven reviews (e.g., `/review-pr`), the AI will read the relevant rules files on demand based on the mappings below.
 
 When reviewing or self-reviewing code changes, apply the appropriate rules from `.devin/rules/` based on file type:
 

@@ -15,8 +15,8 @@ AI-ready coding rules and workflows for **Devin IDE**.
 | Source | Target |
 |--------|--------|
 | `rules/` | `.devin/rules/` |
-| `devin/context/` | `.devin/context/` |
-| `devin/workflow/` | `.devin/workflows/` |
+| `devin/context/` | `.devin/context/` (reference docs, loaded on demand) |
+| `devin/skills/<name>/` | `.devin/skills/<name>/` (SKILL.md, invoked as `/<name>`) |
 
 ## Rule Authoring
 
@@ -24,6 +24,12 @@ AI-ready coding rules and workflows for **Devin IDE**.
 - Only `file-type-review-mapping.md` may use `trigger: always_on`
 - Max size: **10 KB**
 - Use `templates/rule.md` for new rules
+
+## Skill Authoring
+
+- One directory per skill: `devin/skills/<name>/SKILL.md` (`/<name>` slash command)
+- `name:` must match the directory; `description:` is required
+- Use `templates/skill.md` for new skills
 
 ## Contribution
 

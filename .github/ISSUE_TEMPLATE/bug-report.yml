@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a problem with a rule, workflow, or sync.sh.
+description: Report a problem with a rule, skill, or sync.sh.
 title: "[Bug] "
 labels:
   - bug

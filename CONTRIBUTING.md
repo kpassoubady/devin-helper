@@ -8,9 +8,9 @@ This guide explains how to add rules, test locally, and how the review process w
 devin-helper/
   rules/                   Coding standards (.md, YAML frontmatter with glob triggers)
   devin/
-    context/               Reference docs loaded on demand by workflows (no triggers)
-    workflow/              Devin slash commands
-  templates/               Skeleton files for new rules
+    context/               Reference docs loaded on demand by skills (no triggers)
+    skills/<name>/         Devin skills — SKILL.md invoked as /<name>
+  templates/               Skeleton files for new rules and skills
   sync.sh                  Main entry point — syncs content to .devin/
   scripts/                 Shared script modules
 ```
@@ -69,6 +69,46 @@ Rules encode coding standards for a specific file type. They are loaded on deman
 
 ---
 
+## How to Add a Skill
+
+Skills are Devin's slash commands (they replaced legacy workflow files). Each skill is a directory under `devin/skills/` containing a `SKILL.md`.
+
+### Step-by-step
+
+1. **Copy the skeleton**
+
+   ```bash
+   mkdir -p devin/skills/my-skill
+   cp templates/skill.md devin/skills/my-skill/SKILL.md
+   ```
+
+2. **Fill in the frontmatter**
+
+   ```yaml
+   ---
+   name: my-skill
+   description: What this skill does (shown in slash-command completions)
+   ---
+   ```
+
+   - `name` must match the directory name — it becomes the `/my-skill` command.
+   - `description` is required; the agent uses it to decide when to invoke the skill autonomously.
+   - Optional fields: `argument-hint`, `model`, `allowed-tools`, `permissions`, `subagent`, `agent`.
+
+3. **Write the skill body**
+
+   Numbered steps the agent should follow. Reference context files via `.devin/context/<file>.md` paths.
+
+4. **Test locally**
+
+   ```bash
+   ./sync.sh   # links devin/skills/my-skill → .devin/skills/my-skill
+   ```
+
+   Then invoke `/my-skill` in a Devin session.
+
+---
+
 ## Testing Locally
 
 Before opening a PR:
@@ -104,7 +144,7 @@ Use [Conventional Commits](https://www.conventionalcommits.org/):
 
 | Prefix | When to use |
 |---|---|
-| `feat:` | New rule, context, or workflow |
+| `feat:` | New rule, context, or skill |
 | `fix:` | Bug in existing rule or sync logic |
 | `docs:` | README, CONTRIBUTING, context files |
 | `maint:` | Infrastructure, hooks, CI, tooling |
@@ -128,5 +168,6 @@ Keep the subject line under 72 characters.
 | Template | Use for |
 |---|---|
 | `templates/rule.md` | New coding standards rule |
+| `templates/skill.md` | New Devin skill (`devin/skills/<name>/SKILL.md`) |
 
 Copy the template and replace placeholder content.

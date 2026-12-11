@@ -1,6 +1,6 @@
 ## devin-helper
 
-A generic content repository containing AI-ready coding rules, context, and workflows for the **Devin IDE**. Provides coding standards, review guidance, and development workflows that work for any project.
+A generic content repository containing AI-ready coding rules, context, and skills for the **Devin IDE**. Provides coding standards, review guidance, and development workflows that work for any project.
 
 ## Pre-Requisites
 
@@ -18,7 +18,7 @@ On every run it will:
 1. Check `gh` is installed — installs via Homebrew on macOS if missing
 2. Install post-merge + pre-commit git hooks
 3. Install @playwright/mcp via npx (if Node.js is available)
-4. Sync rules, context, and workflows to `.devin/`
+4. Sync rules, context, and skills to `.devin/`
 
 ## Repository Structure
 
@@ -26,10 +26,11 @@ On every run it will:
 devin-helper/
   rules/              Coding standards (YAML frontmatter with glob triggers)
   devin/
-    context/          Reference docs loaded on demand by workflows
-    workflow/         Devin slash commands
+    context/          Reference docs loaded on demand by skills
+    skills/<name>/    Devin skills (SKILL.md), invoked as /<name>
   templates/
     rule.md           Skeleton for new rules
+    skill.md          Skeleton for new skills
   scripts/
     validate.sh       Pre-commit and CI validation
     lib/              Shared script modules
@@ -56,14 +57,22 @@ devin-helper/
 | **[response-efficiency.md](rules/response-efficiency.md)** | `glob` | All |
 | **[git-no-co-author.md](rules/git-no-co-author.md)** | `glob` | Code files |
 
-## Workflows
+## Skills
 
-| Workflow | Description |
-|----------|-------------|
-| **[review-pr.md](devin/workflow/review-pr.md)** | Review a pull request against coding standards |
-| **[increase-coverage.md](devin/workflow/increase-coverage.md)** | Increase test coverage toward a target |
-| **[pr-resolve-comments.md](devin/workflow/pr-resolve-comments.md)** | Resolve PR review comments |
-| **[code-reviewer.md](devin/workflow/code-reviewer.md)** | Quick review of local git diff before committing |
+Each skill lives in `devin/skills/<name>/SKILL.md` and is invoked as `/<name>` (or autonomously by the agent when its description matches the task).
+
+| Skill | Description |
+|-------|-------------|
+| **[review-pr](devin/skills/review-pr/SKILL.md)** | Review a pull request against coding standards |
+| **[increase-coverage](devin/skills/increase-coverage/SKILL.md)** | Increase test coverage toward a target |
+| **[pr-resolve-comments](devin/skills/pr-resolve-comments/SKILL.md)** | Resolve PR review comments |
+| **[code-reviewer](devin/skills/code-reviewer/SKILL.md)** | Quick review of local git diff before committing |
+| **[perf-audit](devin/skills/perf-audit/SKILL.md)** | Full-repo performance audit with prioritized hotspots |
+| **[commit-standards](devin/skills/commit-standards/SKILL.md)** | Commit message formatting standards |
+| **[dev-workflow](devin/skills/dev-workflow/SKILL.md)** | TDD workflow state transitions |
+| **[review-standards](devin/skills/review-standards/SKILL.md)** | Review checklists for plans, code, and tests |
+| **[natural-prose-formatting](devin/skills/natural-prose-formatting/SKILL.md)** | Strip LLM-style formatting tells from prose |
+| **[tamil-article-review](devin/skills/tamil-article-review/SKILL.md)** | Tamil article review and refinement |
 
 ## Context Files
 
@@ -79,8 +88,8 @@ To keep the AI context window lightweight:
 
 - **Only 1 file is `always_on`**: `file-type-review-mapping.md` — acts as a router for file-type-specific rules.
 - **All other rules use `glob` triggers**: Loaded automatically when matching files are open.
-- **Context files have no triggers**: Loaded on demand by workflows.
-- **Workflows activate via slash commands**.
+- **Context files have no triggers**: Loaded on demand by skills (`.devin/context/` is a plain reference directory, not a Devin load path).
+- **Skills activate via slash commands** (`/<name>`) or agent invocation — synced to `.devin/skills/<name>/SKILL.md`.
 
 ## Contributing
 

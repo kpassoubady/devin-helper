@@ -6,7 +6,7 @@
 
 - [ ] New rule
 - [ ] Updated rule
-- [ ] New workflow / context
+- [ ] New skill / context
 - [ ] Infrastructure (sync.sh, hooks, CI, templates)
 
 ## Checklist
