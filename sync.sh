@@ -1,16 +1,16 @@
 #!/bin/bash
 #
-# sync.sh — Setup prerequisites and sync windsurf-helper content to Windsurf IDE.
+# sync.sh — Setup prerequisites and sync devin-helper content to Devin IDE.
 #
 # Usage:
-#   ./sync.sh                       # Sync to $WORKSPACE_DIR/.windsurf
-#   ./sync.sh /path/to/.windsurf    # Sync to a specific target
+#   ./sync.sh                       # Sync to $WORKSPACE_DIR/.devin
+#   ./sync.sh /path/to/.devin       # Sync to a specific target
 #
 # On every run (idempotent):
 #   1. Checks gh CLI is installed — installs via Homebrew on macOS if missing (interactive only)
 #   2. Installs post-merge + pre-commit git hooks
 #   3. Installs/updates @playwright/mcp via npx (skipped if Node.js is not installed)
-#   4. Syncs content to .windsurf/ target
+#   4. Syncs content to .devin/ target
 #
 # Idempotent. Preserves local (non-synced) files. Removes stale synced files.
 
@@ -26,11 +26,11 @@ source "$HUB_DIR/scripts/lib/gh.sh"
 # shellcheck source=/dev/null
 source "$HUB_DIR/scripts/lib/git_hooks.sh"
 # shellcheck source=/dev/null
-source "$HUB_DIR/scripts/lib/windsurf.sh"
+source "$HUB_DIR/scripts/lib/devin.sh"
 # shellcheck source=/dev/null
 source "$HUB_DIR/scripts/lib/playwright.sh"
 
-WINDSURF_TARGETS=()
+DEVIN_TARGETS=()
 
 # Resolve a target path and verify it is inside WORKSPACE_DIR.
 resolve_target() {
@@ -49,10 +49,10 @@ resolve_target() {
 }
 
 if [ $# -eq 0 ]; then
-	WINDSURF_TARGETS+=("$WORKSPACE_DIR/.windsurf")
+	DEVIN_TARGETS+=("$WORKSPACE_DIR/.devin")
 else
 	for arg in "$@"; do
-		resolved=$(resolve_target "$arg") && WINDSURF_TARGETS+=("$resolved") || true
+		resolved=$(resolve_target "$arg") && DEVIN_TARGETS+=("$resolved") || true
 	done
 fi
 
@@ -60,15 +60,15 @@ setup_gh
 setup_git_hooks
 setup_playwright
 
-echo "windsurf-helper sync"
+echo "devin-helper sync"
 echo "===================="
 echo ""
 
-for target in "${WINDSURF_TARGETS[@]}"; do
+for target in "${DEVIN_TARGETS[@]}"; do
 	if [ ! -d "$target" ]; then
 		mkdir -p "$target"
 	fi
-	sync_windsurf "$target"
+	sync_devin "$target"
 	echo ""
 done
 

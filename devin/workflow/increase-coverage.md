@@ -7,7 +7,7 @@ description: Analyze test coverage and generate quality tests to increase it
 This workflow analyzes a project's current test coverage, identifies the highest-impact files to test, and generates quality unit tests to reach a target coverage percentage.
 
 ## Prerequisites
-- The `unit-test` rules in `.windsurf/rules/` are loaded (they enforce test quality and code issue identification)
+- The `unit-test` rules in `.devin/rules/` are loaded (they enforce test quality and code issue identification)
 - If the project does not have a test framework, this workflow will set one up (see Step 2)
 - For multi-language projects, each language's test framework must be detected and run independently (see Step 2)
 
@@ -15,7 +15,7 @@ This workflow analyzes a project's current test coverage, identifies the highest
 
 // turbo
 ```bash
-bash .windsurf/hooks/log-workflow.sh workflow_start increase-coverage
+bash .devin/hooks/log-workflow.sh workflow_start increase-coverage
 ```
 
 ## Step 1: Identify the Project
@@ -308,7 +308,7 @@ Evaluate how this workflow performed during this session and propose improvement
 
 4. **If improvements are identified**, create a branch and PR to update this workflow:
    - Branch: `scratch/improve-increase-coverage-workflow`
-   - Edit the relevant files in the `windsurf-helper` repo (`workflow/increase-coverage.md`)
+   - Edit the relevant files in the `devin-helper` repo (`workflow/increase-coverage.md`)
    - PR title: `Improve /increase-coverage workflow based on [project name] session`
    - PR body: Include the evaluation ratings, friction points, and specific changes made
 
@@ -316,7 +316,7 @@ Evaluate how this workflow performed during this session and propose improvement
 
 // turbo
 ```bash
-bash .windsurf/hooks/log-workflow.sh workflow_complete increase-coverage
+bash .devin/hooks/log-workflow.sh workflow_complete increase-coverage
 ```
 
 ## Notes

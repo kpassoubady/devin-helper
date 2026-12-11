@@ -1,10 +1,10 @@
-## windsurf-helper
+## devin-helper
 
-A generic content repository containing AI-ready coding rules, context, and workflows for the **Windsurf IDE**. Provides coding standards, review guidance, and development workflows that work for any project.
+A generic content repository containing AI-ready coding rules, context, and workflows for the **Devin IDE**. Provides coding standards, review guidance, and development workflows that work for any project.
 
 ## Pre-Requisites
 
-1. **Windsurf** installed with your repos in a workspace.
+1. **Devin** installed with your repos in a workspace.
 
 Everything else (GitHub CLI, Playwright MCP, git hooks) is handled automatically by `sync.sh`.
 
@@ -18,16 +18,16 @@ On every run it will:
 1. Check `gh` is installed — installs via Homebrew on macOS if missing
 2. Install post-merge + pre-commit git hooks
 3. Install @playwright/mcp via npx (if Node.js is available)
-4. Sync rules, context, and workflows to `.windsurf/`
+4. Sync rules, context, and workflows to `.devin/`
 
 ## Repository Structure
 
 ```
-windsurf-helper/
+devin-helper/
   rules/              Coding standards (YAML frontmatter with glob triggers)
-  windsurf/
+  devin/
     context/          Reference docs loaded on demand by workflows
-    workflow/         Windsurf slash commands
+    workflow/         Devin slash commands
   templates/
     rule.md           Skeleton for new rules
   scripts/
@@ -60,18 +60,18 @@ windsurf-helper/
 
 | Workflow | Description |
 |----------|-------------|
-| **[review-pr.md](windsurf/workflow/review-pr.md)** | Review a pull request against coding standards |
-| **[increase-coverage.md](windsurf/workflow/increase-coverage.md)** | Increase test coverage toward a target |
-| **[pr-resolve-comments.md](windsurf/workflow/pr-resolve-comments.md)** | Resolve PR review comments |
-| **[code-reviewer.md](windsurf/workflow/code-reviewer.md)** | Quick review of local git diff before committing |
+| **[review-pr.md](devin/workflow/review-pr.md)** | Review a pull request against coding standards |
+| **[increase-coverage.md](devin/workflow/increase-coverage.md)** | Increase test coverage toward a target |
+| **[pr-resolve-comments.md](devin/workflow/pr-resolve-comments.md)** | Resolve PR review comments |
+| **[code-reviewer.md](devin/workflow/code-reviewer.md)** | Quick review of local git diff before committing |
 
 ## Context Files
 
 | Context | Description |
 |---------|-------------|
-| **[commit-standards.md](windsurf/context/commit-standards.md)** | Commit message format with good/bad examples |
-| **[dev-workflow.md](windsurf/context/dev-workflow.md)** | TDD state machine for development workflow |
-| **[root-cause-verification-techniques.md](windsurf/context/root-cause-verification-techniques.md)** | Techniques for verifying root cause of issues |
+| **[commit-standards.md](devin/context/commit-standards.md)** | Commit message format with good/bad examples |
+| **[dev-workflow.md](devin/context/dev-workflow.md)** | TDD state machine for development workflow |
+| **[root-cause-verification-techniques.md](devin/context/root-cause-verification-techniques.md)** | Techniques for verifying root cause of issues |
 
 ## Trigger Strategy
 

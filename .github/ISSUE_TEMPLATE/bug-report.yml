@@ -9,7 +9,7 @@ body:
     attributes:
       label: What happened?
       description: Describe the problem clearly. Include any error messages or unexpected output.
-      placeholder: "e.g. After running ./sync.sh, the rule file was not copied to .windsurf/rules/ and no error was shown."
+      placeholder: "e.g. After running ./sync.sh, the rule file was not copied to .devin/rules/ and no error was shown."
     validations:
       required: true
 
@@ -19,9 +19,9 @@ body:
       label: Steps to reproduce
       description: Numbered steps to reliably reproduce the problem from a clean state.
       placeholder: |
-        1. Clone windsurf-helper into a fresh workspace
+        1. Clone devin-helper into a fresh workspace
         2. Run `./sync.sh`
-        3. Check `ls ../.windsurf/rules/`
+        3. Check `ls ../.devin/rules/`
         4. Notice that `my-rule.md` is absent
     validations:
       required: true
@@ -31,7 +31,7 @@ body:
     attributes:
       label: Expected behavior
       description: What should have happened instead?
-      placeholder: "e.g. `my-rule.md` should appear in `.windsurf/rules/` as a symlink."
+      placeholder: "e.g. `my-rule.md` should appear in `.devin/rules/` as a symlink."
     validations:
       required: true
 
@@ -39,7 +39,7 @@ body:
     id: sync-version
     attributes:
       label: sync.sh version (git log output)
-      description: Run `git -C /path/to/windsurf-helper log --oneline -5` and paste the output here.
+      description: Run `git -C /path/to/devin-helper log --oneline -5` and paste the output here.
       render: shell
       placeholder: |
         a1b2c3d feat: add ruby coding standards rule
@@ -54,7 +54,7 @@ body:
       label: Environment
       description: Which IDE or environment exhibits the problem?
       options:
-        - Windsurf
+        - Devin
         - sync.sh / CI / hooks
     validations:
       required: true

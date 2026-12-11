@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# validate.sh — Standalone validation script enforcing windsurf-helper contributor guidelines.
+# validate.sh — Standalone validation script enforcing devin-helper contributor guidelines.
 #
 # Usage:
 #   ./validate.sh              # Pre-commit mode: reads staged files from git diff --cached
@@ -11,7 +11,7 @@
 #     1. BLOCK if trigger: always_on and NOT rules/file-type-review-mapping.md
 #     2. BLOCK if file size > 10240 bytes (10 KB)
 #     3. BLOCK if trigger: glob but no globs: in frontmatter
-#   For windsurf/context/*.md:
+#   For devin/context/*.md:
 #     4. WARN if file contains a ^trigger: line
 #
 # Exit 0 if no errors (warnings are OK), exit 1 if any errors.
@@ -50,7 +50,7 @@ while IFS= read -r file; do
         fi
     fi
 
-    if [[ "$file" == windsurf/context/*.md ]]; then
+    if [[ "$file" == devin/context/*.md ]]; then
         if grep -q '^trigger:' "$file"; then
             WARNINGS+=("$file: context files should not have a 'trigger:' field — they are loaded on demand by workflows.")
         fi
@@ -60,7 +60,7 @@ rm -f "$_FILES_TMP"
 
 if [ ${#ERRORS[@]} -gt 0 ]; then
     echo ''
-    echo '[windsurf-helper] Contributor guideline violations:'
+    echo '[devin-helper] Contributor guideline violations:'
     for e in "${ERRORS[@]}"; do
         echo "  ✗ $e"
     done
@@ -68,7 +68,7 @@ fi
 
 if [ ${#WARNINGS[@]} -gt 0 ]; then
     echo ''
-    echo '[windsurf-helper] Contributor guideline warnings:'
+    echo '[devin-helper] Contributor guideline warnings:'
     for w in "${WARNINGS[@]}"; do
         echo "  ⚠ $w"
     done
@@ -76,7 +76,7 @@ fi
 
 if [ "$STAGED_RULES" -gt 0 ]; then
     echo ''
-    echo '[windsurf-helper] Reminders for staged rules/ files:'
+    echo '[devin-helper] Reminders for staged rules/ files:'
     echo '  · Use narrow globs — match only the file types the rule applies to'
     echo '  · Test your globs — verify the rule loads when expected'
 fi

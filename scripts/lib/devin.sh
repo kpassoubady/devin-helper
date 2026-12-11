@@ -19,12 +19,12 @@ make_relative_path() {
 	python3 -c "import os.path; print(os.path.relpath('$2', '$1'))"
 }
 
-sync_windsurf() {
+sync_devin() {
 	local target_dir="$1"
 
 	mkdir -p "$target_dir/workflows" "$target_dir/rules" "$target_dir/context"
 
-	echo "[windsurf] Syncing → $target_dir"
+	echo "[devin] Syncing → $target_dir"
 	echo ''
 
 	while IFS= read -r -d '' file; do
@@ -69,7 +69,7 @@ sync_windsurf() {
 		echo "  CREATED       $category/$filename → $rel_link"
 		CREATED=$((CREATED + 1))
 
-	done < <(find "$HUB_DIR/windsurf/workflow" "$HUB_DIR/rules" "$HUB_DIR/windsurf/context" -name '*.md' -type f -print0 2>/dev/null)
+	done < <(find "$HUB_DIR/devin/workflow" "$HUB_DIR/rules" "$HUB_DIR/devin/context" -name '*.md' -type f -print0 2>/dev/null)
 
 	for subdir in workflows rules context; do
 		local target_subdir="$target_dir/$subdir"

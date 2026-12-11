@@ -26,4 +26,4 @@ These apply across all commands and sessions.
 
 - Whenever there is a **new learning** during a session — a pattern discovered, a debugging insight, a correction, a workaround, a preference confirmed — consider documenting it.
 - Learnings worth saving: resolution patterns, effective query strategies, product-specific shortcuts, codebase conventions, user preferences confirmed across interactions.
-- Consider adding valuable patterns to `windsurf/context/` files or creating new rules.
+- Consider adding valuable patterns to `devin/context/` files or creating new rules.

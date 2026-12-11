@@ -6,7 +6,7 @@ on:
       - master
     paths:
       - "rules/**"
-      - "windsurf/context/**"
+      - "devin/context/**"
 
 jobs:
   validate:

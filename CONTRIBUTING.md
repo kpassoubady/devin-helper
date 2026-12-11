@@ -1,17 +1,17 @@
-# Contributing to windsurf-helper
+# Contributing to devin-helper
 
 This guide explains how to add rules, test locally, and how the review process works.
 
 ## Repository Structure
 
 ```
-windsurf-helper/
+devin-helper/
   rules/                   Coding standards (.md, YAML frontmatter with glob triggers)
-  windsurf/
+  devin/
     context/               Reference docs loaded on demand by workflows (no triggers)
-    workflow/              Windsurf slash commands
+    workflow/              Devin slash commands
   templates/               Skeleton files for new rules
-  sync.sh                  Main entry point — syncs content to .windsurf/
+  sync.sh                  Main entry point — syncs content to .devin/
   scripts/                 Shared script modules
 ```
 

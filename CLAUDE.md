@@ -1,11 +1,11 @@
 # Project Guidance
 
-AI-ready coding rules and workflows for **Windsurf IDE**.
+AI-ready coding rules and workflows for **Devin IDE**.
 
 ## Quick Reference
 
 ```bash
-./sync.sh                          # Sync content to .windsurf/
+./sync.sh                          # Sync content to .devin/
 ./scripts/validate.sh              # Validate rules (pre-commit)
 ./scripts/validate.sh --stdin      # Validate rules (CI mode)
 ```
@@ -14,9 +14,9 @@ AI-ready coding rules and workflows for **Windsurf IDE**.
 
 | Source | Target |
 |--------|--------|
-| `rules/` | `.windsurf/rules/` |
-| `windsurf/context/` | `.windsurf/context/` |
-| `windsurf/workflow/` | `.windsurf/workflows/` |
+| `rules/` | `.devin/rules/` |
+| `devin/context/` | `.devin/context/` |
+| `devin/workflow/` | `.devin/workflows/` |
 
 ## Rule Authoring
 

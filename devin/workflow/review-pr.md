@@ -8,7 +8,7 @@ description: Conduct a detailed code review for a pull request
 
 // turbo
 ```bash
-bash .windsurf/hooks/log-workflow.sh workflow_start review-pr
+bash .devin/hooks/log-workflow.sh workflow_start review-pr
 ```
 
 ## 1. Setup and PR Retrieval
@@ -181,7 +181,7 @@ Evaluate how this workflow performed during this session and propose improvement
 
 4. **If improvements are identified**, create a branch and PR to update this workflow:
    - Branch: `scratch/improve-review-pr-workflow`
-   - Edit the relevant files in the `windsurf-helper` repo (`workflow/review-pr.md`, and any rules files if gaps were discovered)
+   - Edit the relevant files in the `devin-helper` repo (`workflow/review-pr.md`, and any rules files if gaps were discovered)
    - PR title: `Improve /review-pr workflow based on [PR number] session`
    - PR body: Include the evaluation ratings, friction points, and specific changes made
 
@@ -189,5 +189,5 @@ Evaluate how this workflow performed during this session and propose improvement
 
 // turbo
 ```bash
-bash .windsurf/hooks/log-workflow.sh workflow_complete review-pr
+bash .devin/hooks/log-workflow.sh workflow_complete review-pr
 ```

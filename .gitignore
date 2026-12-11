@@ -13,5 +13,5 @@ target
 *.iml
 */.settings/org.eclipse.m2e.core.prefs
 */.idea
-.windsurf-target
+.devin-target
 .telemetry/

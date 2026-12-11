@@ -6,7 +6,7 @@ trigger: always_on
 
 > **Trigger strategy:** This is the only `always_on` rules file. All other rules use `glob` triggers and load automatically when matching files are open. During workflow-driven reviews (e.g., `/review-pr`), the AI will read the relevant rules files on demand based on the mappings below.
 
-When reviewing or self-reviewing code changes, apply the appropriate rules from `.windsurf/rules/` based on file type:
+When reviewing or self-reviewing code changes, apply the appropriate rules from `.devin/rules/` based on file type:
 
 - **Java files**: Apply the `java-code-style-guide` rules. For performance anti-patterns, also load `rules/performance-best-practices.md`. For security vulnerabilities, also load `rules/security-best-practices.md`.
 - **TypeScript files (.ts / .tsx)**: Apply the `code-style-guide-typescript` rules.
