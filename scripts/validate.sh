@@ -13,6 +13,9 @@
 #     3. BLOCK if trigger: glob but no globs: in frontmatter
 #   For devin/context/*.md:
 #     4. WARN if file contains a ^trigger: line
+#   For devin/skills/*/SKILL.md:
+#     5. BLOCK if missing description: in frontmatter
+#     6. BLOCK if name: does not match the skill directory name
 #
 # Exit 0 if no errors (warnings are OK), exit 1 if any errors.
 
@@ -52,7 +55,18 @@ while IFS= read -r file; do
 
     if [[ "$file" == devin/context/*.md ]]; then
         if grep -q '^trigger:' "$file"; then
-            WARNINGS+=("$file: context files should not have a 'trigger:' field — they are loaded on demand by workflows.")
+            WARNINGS+=("$file: context files should not have a 'trigger:' field — they are loaded on demand by skills.")
+        fi
+    fi
+
+    if [[ "$file" == devin/skills/*/SKILL.md ]]; then
+        skill_dir="$(basename "$(dirname "$file")")"
+        if ! grep -q '^description:' "$file"; then
+            ERRORS+=("$file: missing 'description:' in frontmatter — required for skill discovery.")
+        fi
+        declared_name=$(grep -m1 '^name:' "$file" | sed 's/^name:[[:space:]]*//')
+        if [ -n "$declared_name" ] && [ "$declared_name" != "$skill_dir" ]; then
+            ERRORS+=("$file: 'name: $declared_name' does not match its directory 'devin/skills/$skill_dir/'.")
         fi
     fi
 done < "$_FILES_TMP"
